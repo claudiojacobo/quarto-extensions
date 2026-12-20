@@ -17,6 +17,7 @@ uses.lua
 web-only.lua
 chapter-zero.lua
 chapter-zero-refs.lua
+single-refs.lua
 collapse-solutions.lua
 unnumbered-parts.lua
 slides.lua

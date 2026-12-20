@@ -17,11 +17,12 @@ Numbers are counted from the other files' sources, as Quarto and LaTeX count
 them in the book:
   • chapters are numbered in the book's order, skipping unnumbered ones
     (a {.chapter-zero} chapter is 0: see chapter-zero.lua);
-  • theorems, definitions, examples, … each have their own count in a chapter
+  • theorems, definitions, examples, remarks with an id, … each have their own count in a chapter
     ("Lemma 3.2"), as do figures, tables, listings and equations;
   • an exercise in a homework takes the number in the homework's title
     ("Homework 3" → Exercise 3.1), as auto-numbering.lua numbers it;
-  • sections: a chapter is "Chapter 3", a second-level heading "Section 3.2".
+  • sections: a chapter is "Chapter 3", a second-level heading "Section 3.2"; a deeper
+    heading, which has no number, is named for the section it is in.
 Content for another format or another profile (.content-visible when-format=…,
 when-profile=…) is left out before counting, as Quarto leaves it out.
 A reference this can't number (an item in a document with no number of its
@@ -55,9 +56,11 @@ local NBSP = "\u{00A0}"
 local NAMES = {
   thm = "Theorem", lem = "Lemma", cor = "Corollary", prp = "Proposition",
   cnj = "Conjecture", def = "Definition", exm = "Example", exr = "Exercise",
+  rem = "Remark", sol = "Solution", alg = "Algorithm",
   fig = "Figure", tbl = "Table", lst = "Listing", eq = "Equation",
 }
-local THEOREMS = { thm = true, lem = true, cor = true, prp = true, cnj = true, def = true, exm = true, exr = true }
+local THEOREMS = { thm = true, lem = true, cor = true, prp = true, cnj = true, def = true, exm = true, exr = true,
+                   rem = true, sol = true, alg = true }
 
 local function read_file(path)
   local f = io.open(path, "r")
@@ -220,6 +223,10 @@ local function index(root, page)
               if h.identifier ~= "" then
                 items[h.identifier] = { kind = "section", number = prefix .. "." .. sections, file = file }
               end
+            elseif numbered_chapter and h.level > 2 and h.identifier ~= "" then
+              -- a deeper heading has no number of its own: the section it is in, linked to the heading
+              items[h.identifier] = { kind = "section", file = file,
+                                      number = sections > 0 and (prefix .. "." .. sections) or prefix }
             end
           end,
           Div = function(div)

@@ -17,8 +17,10 @@ uses.lua
 web-only.lua
 chapter-zero.lua
 chapter-zero-refs.lua
+single-heading.lua
 single-refs.lua
 collapse-solutions.lua
+html-comments.lua
 unnumbered-parts.lua
 slides.lua
 # the map viewer (graph-view), and the concept map on it: {{< concept-map >}}
